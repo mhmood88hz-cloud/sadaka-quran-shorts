@@ -1,0 +1,16 @@
+{
+  "time_utc": "2026-12-24T15:44:52+00:00",
+  "verse": "An-Naml 27:52",
+  "results": {
+    "youtube": {
+      "status": "failed",
+      "error": "RefreshError: ('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})"
+    },
+    "instagram": {
+      "status": "skipped"
+    },
+    "tiktok": {
+      "status": "skipped"
+    }
+  }
+}
