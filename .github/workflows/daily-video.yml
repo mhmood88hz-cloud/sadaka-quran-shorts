@@ -37,10 +37,11 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python src/main.py
 
-      - name: Persist used-verse tracker
+      - name: Persist used-verse tracker and last-run report
+        if: always()
         run: |
           git config user.name "sadaka-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add state/used_verses.json
+          git add state/used_verses.json state/last_run.json
           git diff --cached --quiet || git commit -m "chore: update used verse tracker [skip ci]"
           git push
