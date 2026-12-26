@@ -1,0 +1,37 @@
+name: Check YouTube Token
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check secret lengths and token refresh
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          echo "client_id length: ${#YOUTUBE_CLIENT_ID}"
+          echo "client_secret length: ${#YOUTUBE_CLIENT_SECRET}"
+          echo "refresh_token length: ${#YOUTUBE_REFRESH_TOKEN}"
+          case "$YOUTUBE_CLIENT_ID" in *.apps.googleusercontent.com) echo "client_id suffix OK";; *) echo "client_id suffix WRONG";; esac
+          case "$YOUTUBE_CLIENT_SECRET" in GOCSPX-*) echo "client_secret prefix OK";; *) echo "client_secret prefix WRONG";; esac
+          case "$YOUTUBE_REFRESH_TOKEN" in 1//*) echo "refresh_token prefix OK";; *) echo "refresh_token prefix WRONG";; esac
+          python3 - <<'PY'
+          import os, urllib.request, urllib.parse, json
+          data = urllib.parse.urlencode({
+              "client_id": os.environ["YOUTUBE_CLIENT_ID"],
+              "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"],
+              "refresh_token": os.environ["YOUTUBE_REFRESH_TOKEN"],
+              "grant_type": "refresh_token",
+          }).encode()
+          req = urllib.request.Request("https://oauth2.googleapis.com/token", data=data)
+          try:
+              with urllib.request.urlopen(req) as r:
+                  body = json.load(r)
+                  print("refresh HTTP", r.status, "access_token received:", bool(body.get("access_token")), "scope:", body.get("scope"))
+          except urllib.error.HTTPError as e:
+              print("refresh HTTP", e.code, e.read().decode()[:500])
+          PY
