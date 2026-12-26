@@ -1,10 +1,9 @@
 {
-  "time_utc": "2026-12-26T14:56:45+00:00",
-  "verse": "An-Najm 53:43",
+  "time_utc": "2026-12-26T20:35:14+00:00",
+  "verse": "As-Saaffaat 37:170",
   "results": {
     "youtube": {
-      "status": "failed",
-      "error": "RefreshError: ('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})"
+      "status": "ok"
     },
     "instagram": {
       "status": "skipped"
